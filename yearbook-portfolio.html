@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="assets/img/oftesa.jpg" type="image/x-icon">
+    <title>Yearbook - Portfolio OFTESA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #F5E6D3 0%, #E8D5C4 100%);
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(62, 39, 35, 0.95);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: #D4AF37;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navbar .nav-links a {
+            color: #F5E6D3;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .nav-links a:hover {
+            color: #D4AF37;
+            cursor: pointer;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            color: #3E2723;
+            margin-bottom: 10px;
+        }
+
+        .class-motto {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #8B7355;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .class-year {
+            color: #D4AF37;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #D4AF37;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: #8B7355;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Search & Filter */
+        .search-filter {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #E8D5C4;
+            border-radius: 15px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #D4AF37;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #8B7355;
+            border-radius: 20px;
+            color: #3E2723;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: #D4AF37;
+            color: white;
+            border-color: #D4AF37;
+        }
+
+        /* Student Grid */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .student-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .student-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #D4AF37, #F4E4C1, #D4AF37);
+        }
+
+        .student-photo {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .student-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .student-card:hover .student-photo img {
+            transform: scale(1.1);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .student-card:hover .photo-overlay {
+            transform: translateY(0);
+        }
+
+        .student-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .student-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #3E2723;
+            margin-bottom: 5px;
+        }
+
+        .student-motto {
+            color: #8B7355;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .student-badge {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: #8B7355;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 30px;
+            max-width: 900px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #D4AF37, #F4E4C1);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10000;
+        }
+         /*  Animasi hover untuk tombol close */
+        .close-modal:hover {
+            transform: rotate(90deg);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .modal-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .modal-nickname {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .modal-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .modal-body {
+            padding: 40px;
+        }
+
+        .info-section {
+            margin-bottom: 30px;
+        }
+
+        .info-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: #3E2723;
+            font-size: 24px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #D4AF37;
+        }
+
+        .bio-text {
+            color: #8B7355;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-item {
+            background: rgba(232, 213, 196, 0.3);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #3E2723;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #8B7355;
+            font-size: 15px;
+        }
+
+        .tags-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: rgba(212, 175, 55, 0.2);
+            color: #8B7355;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .achievement-list, .funfact-list {
+            list-style: none;
+        }
+
+        .achievement-list li, .funfact-list li {
+            padding: 10px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #8B7355;
+            line-height: 1.6;
+        }
+
+        .achievement-list li::before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+        }
+
+        .funfact-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 25px;
+            color: #3E2723;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .contact-link:hover {
+            background: #D4AF37;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #8B7355;
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .empty-text {
+            font-size: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .students-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar .nav-links {
+                gap: 15px;
+                font-size: 14px;
+            }
+            .navbar .logo{
+                font-size: 20px;
+                nav-left: -10px;
+            }
+
+            .page-header h1 {
+                font-size: 36px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .students-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-body {
+                padding: 25px;
+            }
+
+            .modal {
+                padding: 10px;
+            }
+
+            .modal-content {
+                max-width: 95vw;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .modal-header {
+                padding: 20px;
+            }
+
+            .modal-photo {
+                width: 120px;
+                height: 120px;
+            }
+
+            .modal-name {
+                font-size: 28px;
+            }
+
+            .modal-nickname {
+                font-size: 16px;
+            }
+
+            .modal-quote {
+                font-size: 16px;
+            }
+
+            .close-modal {
+                top: 10px;
+                right: 10px;
+                width: 35px;
+                height: 35px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .students-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal {
+                padding: 5px;
+            }
+
+            .modal-content {
+                max-width: 98vw;
+                max-height: 95vh;
+                border-radius: 20px;
+            }
+
+            .modal-header {
+                padding: 15px;
+            }
+
+            .modal-photo {
+                width: 100px;
+                height: 100px;
+                border-width: 3px;
+            }
+
+            .modal-name {
+                font-size: 24px;
+            }
+
+            .modal-nickname {
+                font-size: 14px;
+            }
+
+            .modal-quote {
+                font-size: 14px;
+            }
+
+            .modal-body {
+                padding: 15px;
+            }
+
+            .close-modal {
+                width: 30px;
+                height: 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">🎓 Yearbook</div>
+        <ul class="nav-links">
+            <li><a href="portfolio-landing.html">Beranda</a></li>
+            <li><a href="gallery-3d-carousel.html">Galeri</a></li>
+            <li><a href="video-gallery-page.html">Video</a></li>
+            <li><a onclick="window.open('retro-music-player.html', 'musicPlayer')">Musik</a></li>
+            <li><a href="yearbook-portfolio.html">Portofolio</a></li>
+        </ul>
+    </nav>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1>Kelas XII TKJ 1 - Angkatan 2026</h1>
+            <div class="class-motto">"Together We Shine, Forever We Remember"</div>
+            <div class="class-year">📚 SMKN 1 REJOTANGAN • 2023-2026</div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalStudents">40</div>
+                    <div class="stat-label">Total Siswa</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Tahun Bersama</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Kenangan</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Kebersamaan</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Cari nama siswa atau guru...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterStudents('all')">Semua</button>
+                <button class="filter-btn" onclick="filterStudents('Engineers')">Engineers</button>
+                <button class="filter-btn" onclick="filterStudents('CEO')">CEO</button>
+                <button class="filter-btn" onclick="filterStudents('Pengangguran')">Pengangguran</button>
+                <button class="filter-btn" onclick="filterStudents('Wes Rabi')">Wes Rabi</button>
+                <button class="filter-btn" onclick="filterStudents('teacher')">Guru</button>
+            </div>
+        </div>
+
+        
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">🔍</div>
+            <div class="empty-text">Tidak ada guru atau siswa yang ditemukan</div>
+        </div>
+
+        <div class="students-grid" id="studentsGrid"></div>
+    </div>
+
+    <!-- Modal Siswa-->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-modal" onclick="closeModal()">×</span>
+                <div class="modal-photo" id="modalPhoto"></div>
+                <div class="modal-name" id="modalName"></div>
+                <div class="modal-nickname" id="modalNickname"></div>
+                <div class="modal-quote" id="modalQuote"></div>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+    <script>
+        // ===== DATA SISWA - EDIT DI SINI! =====
+        const students = [
+            {
+                id: 1,
+                name: "Rayen",
+                nickname: "ryan",
+                photo: "assets/img/rayen.jpg",
+                motto: "Dream big, stay cool, stay humble",
+                bio: "unknown",
+                citaCita: "unknown",
+                category: "unknown",
+                hobi: ["unknown", "unknown", "unknown"],
+                prestasi: [
+                    "unknown",
+    
+                ],
+                funFacts: [
+                    "unknown",
+                    "unknown",
+                    "unknown"
+                ],
+                contact: {
+                    email: "unknown",
+                    instagram: "@ryannrdd",
+                    linkedin: "unknown"
+                },
+                favorites: {
+                    subject: "unknown",
+                    food: "unknown",
+                    movie: "unknown"
+                },
+                pesan: "unknown"
+            },
+            {
+                id: 2,
+                name: "Alfino",
+                nickname: "pino",
+                photo: "assets/img/pino.JPG",
+                motto: "sarjana sistem informasi",
+                bio: "lulus its",
+                citaCita: "lulus its",
+                category: "Engineers",
+                hobi: ["unknown", "unknown", "unknown"],
+                prestasi: [
+                    "Ketua Kelas X TJKT 1",
+                ],
+                funFacts: [
+                    "unknown",
+                    "unknown",
+            
+                ],
+                contact: {
+                    email: "unknown",
+                    instagram: "@subandhonoalfino",
+                    linkedin: "unknown"
+                },
+                favorites: {
+                    subject: "unknown",
+                    food: "unknown",
+                    movie: "unknown"
+                },
+                pesan: "unknown"
+            },
+            {
+                id: 3,
+                name: "Andreas dapa",
+                nickname: "dapa ep ep",
+                photo: "assets/img/andreas.JPG",
+                motto: "Create art, inspire hearts",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["Free Fire", "Photography", "Videography"],
+                prestasi: [
+                    "null",
+                    
+                ],
+                funFacts: [
+                    "null",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@dapaandreas_",
+                    
+                },
+                favorites: {
+                    subject: "null",
+                    food: "Pizza",
+                    movie: "Coco"
+                },
+                pesan: "jamsut ep ep"
+            },
+            {
+                id: 4,
+                name: "Anafis",
+                nickname: "kyo",
+                photo: "assets/img/napis.JPG",
+                motto: "Lead with passion, succeed with purpose",
+                bio: "Future entrepreneur yang passionate tentang business dan leadership. Aktif di berbagai organisasi dan kompetisi bisnis. Bermimpi untuk build startup sendiri.",
+                citaCita: "Entrepreneur & CEO",
+                category: "business",
+                hobi: ["Reading Business Books", "Public Speaking", "Traveling"],
+                prestasi: [
+                    "anggota osis ",
+                    
+                ],
+                funFacts: [
+                    "Sudah baca 100+ business books",
+                    "Punya bisnis online sejak SMP",
+                    "Raja kesendirian"
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@ky0.ky_",
+                    linkedin: "linkedin.com/in/"
+                },
+                favorites: {
+                    subject: "Ekonomi",
+                    food: "Sushi",
+                    movie: "The Pursuit of Happyness"
+                },
+                pesan: "Dream big, work hard! Let's build something amazing together! 💼"
+            },
+            {
+                id: 5,
+                name: "Sinta",
+                nickname: "budianti",
+                photo: "assets/img/sinta.JPG",
+                motto: "ruwet today,ruwet tomorrow,success forever",
+                bio: "ruwet",
+                citaCita: "null",
+                category: "engineer",
+                hobi: ["ruwet", "ruwet", "ruwet"],
+                prestasi: [
+                    "Juara 1 ruwet tingkat sekolah",
+                    
+                ],
+                funFacts: [
+                    "ruewt bisa bikin ruwet dalam 5 menit",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@aprllisisi_",
+                    
+                },
+                favorites: {
+                    subject: "ruwet",
+                    food: "Indomie ruwet level 5",
+                    movie: "null"
+                },
+                pesan: "Keep ruwet, keep learning ruwet! See you at the top ruwet! 💻"
+            },
+            {
+                id: 6,
+                name: "Davin",
+                nickname: "vinz",
+                photo: "assets/img/davin.JPG",
+                motto: "null C",
+                bio: "null.",
+                citaCita: "null",
+                category: "Engineers",
+                hobi: ["coding", "gaming", "tech gadgets"],
+                prestasi: [
+                    "Best Student in C and Assembly Language",
+    
+                ],
+                funFacts: [
+                    "Bisa coding sambil tidur",
+                    
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@why.me_vinz",
+                    linkedin: "null"
+                },
+                favorites: {
+                    subject: "Biologi & Kimia",
+                    food: "Bakso",
+                    movie: "The Good ASM"
+                },
+                pesan: "keep coding, keep dreaming! Let's create the future together! 🚀"
+            },
+            {
+                id: 7,
+                name: "Dapa Radinka",
+                nickname: "dipok",
+                photo: "assets/img/dipok.JPG",
+                motto: "gamer is intelligence made visible",
+                bio: "gamer yang passionate tentang game design dan development. Suka explore berbagai jenis game dan mechanics. Bermimpi untuk create viral game.",
+                citaCita: "streamer & Pro Player",
+                category: "artist",
+                hobi: ["Free Fire", "Mobile Legends", "clash of clans"],
+                prestasi: [
+                    "menjadi pro player di game free fire",
+                    "menguasai semua game di play store",
+                    "main game sambil tidur"
+                ],
+                funFacts: [
+                    "Bisa pakai jumpshot dengan mata tertutup",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "null",
+                    
+                },
+                favorites: {
+                    subject: "Seni & TIK",
+                    food: "Burger",
+                    movie: "Steve Jobs"
+                },
+                pesan: "Stay creative, stay inspired! Let's connect and collaborate! 🎨"
+            },
+            {
+                id: 8,
+                name: "danang",
+                nickname: "inisial D",
+                photo: "assets/img/danan1.jpg",
+                motto: "Business with heart, success with soul",
+                bio: "Future business woman yang passionate tentang entrepreneurship dan social impact. Aktif di berbagai kompetisi bisnis. Bermimpi untuk build social enterprise.",
+                citaCita: "Social Entrepreneur",
+                category: "business",
+                hobi: ["Business Strategy", "Networking", "Reading"],
+                prestasi: [
+                    "Best Business Pitch Award",
+                    "Social Impact Project Leader",
+                    "Young Entrepreneur Award 2025"
+                ],
+                funFacts: [
+                    "Started online shop di kelas 10",
+                    "Mentor untuk 20+ students",
+                    "Suka bangun pagi jam 4"
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@dawns_ng",
+                    linkedin: "null"
+                },
+                favorites: {
+                    subject: "Matematika",
+                    food: "Nasi Padang",
+                    movie: "null"
+                },
+                pesan: "Let's make money and make a difference! You're all amazing! 💪"
+            },
+            {
+                id: 9,
+                name: "Eka Amelia",
+                nickname: "melld",
+                photo: "assets/img/eka.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "Artist",
+                hobi: ["null",],
+                prestasi: [
+                    "ikut PMR",
+                    
+                ],
+                funFacts: [
+                    "null",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@ekaamelld",
+            
+                },
+                favorites: {
+                    subject: "Informatika",
+                    food: "Ayam Geprek",
+                    movie: "Black Mirror"
+                },
+                pesan: "Keep building, keep shipping! Let's change the world with apps! 📱"
+            },
+            {
+                id: 10,
+                name: "Duta Pratama ",
+                nickname: "MC",
+                photo: "assets/img/duta.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["null", ],
+                prestasi: [
+                    "null",
+                    
+                ],
+                funFacts: [
+                    "Bisa gambar 100 characters berbeda",
+                    "Nonton anime setiap hari",
+                    "Dream: Work at Pixar"
+                ],
+                contact: {
+                    email: "ayu.lestari@example.com",
+                    instagram: "@ayulestari.art",
+                    artstation: "artstation.com/ayulestari"
+                },
+                favorites: {
+                    subject: "Seni Rupa",
+                    food: "Ramen",
+                    movie: "Your Name"
+                },
+                pesan: "Keep creating beautiful things! Love you all! 🎨✨"
+            },
+            {
+                id: 11,
+                name: "Farel Raditya",
+                nickname: "Farr",
+                photo: "assets/img/farr.png",
+                motto: "skena abizz",
+                bio: "He/Him",
+                citaCita: "null",
+                category: "engineer",
+                hobi: ["null", ],
+                prestasi: [
+                    "juara 1 korban sticker AI",
+                    "juara 1 outfit skena abizz",
+                    
+                ],
+                funFacts: [
+                    "Hp samsung nya wifi only alias kabur dari beacukai",
+                    "uang saku unlimited",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@frrdttya",
+                    
+                },
+                favorites: {
+                    subject: "null",
+                    food: "null",
+                    movie: "A Beautiful Mind"
+                },
+                pesan: "The future is AI! Let's learn and grow together! 🤖"
+            },
+            {
+                id: 12,
+                name: "Fuad Ali Wardana",
+                nickname: "pd",
+                photo: "assets/img/puad.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "Network Engineer",
+                category: "Engineers",
+                hobi: ["ngabers"],
+                prestasi: [
+                    "Top global cabling Fiber optic",
+                    "Network Engineer Upaznet",
+                ],
+                funFacts: [
+                    "null",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@falwrdna",
+                    
+                },
+                favorites: {
+                    
+                },
+                pesan: ""
+            },
+            {
+            id: 13,
+                name: "Gerad",
+                nickname: "el nino",
+                photo: "assets/img/gerad1.jpg",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["null"],
+                prestasi: [
+                    "null",
+                    
+                ],
+                funFacts: [
+                    "null",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@g3rardell",
+                    
+                },
+                favorites: {
+                    subject: "null",
+                    food: "null",
+                    movie: "null"
+                },
+                pesan: "null"
+            },
+        {
+            id: 14,
+                name: "Janggeng ",
+                nickname: "JEE",
+                photo: "assets/img/JEE.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "Top global 1 Artist Karaoke",
+                category: "artist",
+                hobi: ["Singing", "Live tiktok", "Photography"],
+                prestasi: [
+                    "gitaris acara P5 kelas",
+                    "Top global 1 Artist Karaoke kelas ",
+                    
+                ],
+                funFacts: [
+                    "bisa nyanyi sambil main gitar",
+                    "delivery mas tulong mas area pucanglaban",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@janggeng__",
+                    
+                },
+                favorites: {
+                    subject: "seni musik",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "mas tulong mas,sampean saget benakne rumah tangga saya?"
+            },
+            {
+            id: 15,
+                name: "Lielantika",
+                nickname: "ella",
+                photo: "assets/img/ella.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["Fashion Design", "Sewing", "Fashion Photography"],
+                prestasi: [
+                    "Young Designer Award 2024",
+                    "Fashion Show Participant",
+                    "Sold 100+ Custom Designs"
+                ],
+                funFacts: [
+                    "null",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@_ellanrm.a",
+                    pinterest: "pinterest.com/nadyasafira"
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "Stay stylish, stay confident! Love you fashionistas! 👗✨"
+            },
+            {
+            id: 16,
+                name: "Ardan",
+                nickname: "a dobell",
+                photo: "assets/img/ardn.png",
+                motto: "null",
+                bio: "null",
+                citaCita: "Network Engineer",
+                category: "Engineers",
+                hobi: ["null",],
+                prestasi: [
+                    "Juara 1 LKS Jaringan  Tingkat Kabupaten",
+                    "Juara 2 LKS Jaringan  Tingkat Provinsi",
+                    
+                ],
+                funFacts: [
+                    "punya sertifikat MTCNA, MTCRE, MTCINE",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@ikhsan.arr",
+                    
+                },
+                favorites: {
+                    subject: "null",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            {
+            id: 17,
+                name: "Fasley ",
+                nickname: "pasli",
+                photo: "assets/img/fasley.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["null",],
+                prestasi: [
+                    "null",
+                    
+                ],
+                funFacts: [
+                   
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@paslayy_1",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            {
+            id: 18,
+                name: "Sohib ",
+                nickname: "sokep",
+                photo: "assets/img/sokep.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["null",],
+                prestasi: [
+                    "null",
+                    
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@shohib_yaaa",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            {
+            id: 45,
+                name: "Aladin ",
+                nickname: "deen",
+                photo: "assets/img/deen.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["null",],
+                prestasi: [
+                    "null",
+                    
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@naldnzkaa_",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            {
+            id: 19,
+                name: "Aqil",
+                nickname: "nerosaiki",
+                photo: "assets/img/aqil.JPG",
+                motto: "null",
+                bio: "Raja Fb dan teknisi hp ",
+                citaCita: "null",
+                category: "Engineers",
+                hobi: ["null",],
+                prestasi: [
+                    "null",
+                    "null",
+                    "null"
+                ],
+                funFacts: [
+                    "Bisa oprek hp dalam 5 menit",
+                    "problem solver untuk semua masalah hardbrick",
+                    "testpoint master dengan 100% success rate"
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@fixye_",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            {
+            id: 20,
+                name: "Faza",
+                nickname: "Pjaa",
+                photo: "assets/img/paja.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "null",
+                hobi: ["null",],
+                prestasi: [
+                    "null",
+                    
+                ],
+                funFacts: [
+                    "null",
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@ppajaaa_",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            {
+            id: 21,
+                name: "Hanif Siregar",
+                nickname: "malay batak asli",
+                photo: "assets/img/malay.JPG",
+                motto: "mulet bikin kepelet",
+                bio: "null",
+                citaCita: "Kapal Lawud",
+                category: "Wes Rabi",
+                hobi: ["null",],
+                prestasi: [
+                    "Top 1 mulet se-kelas",
+                    "Top 1 user Assasin mobile legends", 
+                ],
+                funFacts: [
+                    "main mobile legends sambil lepas tangan",
+                    "bisa pencet retribution sambil tidur",
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@hanifgar_",
+                },
+                favorites: {
+                    subject: "Snul",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "Stay mulet and anti retri indomaret! "
+            },
+            {
+            id: 22,
+                name: "Nasrul Irvansyah",
+                nickname: "iirfan",
+                photo: "assets/img/nasrul.JPG",
+                motto: "null",
+                bio: "Fashion designer passionate tentang sustainable fashion. Suka create unique designs dan explore new trends. Bermimpi untuk punya fashion brand sendiri.",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["null",],
+                prestasi: [
+                    "Young Designer Award 2024",
+                    "Fashion Show Participant",
+                    "Sold 100+ Custom Designs"
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@iirfansyh__",
+                   
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            
+            {
+            id: 24,
+                name: "Rangga Sadewa",
+                nickname: "sadewa",
+                photo: "assets/img/pk polisi mabuk.jpg",
+                motto: "unknown",
+                bio: "unknown",
+                citaCita: "aparatur negara",
+                category: "Wes Rabi",
+                hobi: ["null",],
+                prestasi: [
+                    "Juara pencak silat tingkat kabupaten",
+                    
+                ],
+                funFacts: [
+                    "null",
+                    "null",
+                    "null"
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@rangga.dewa09",
+                    
+                },
+                favorites: {
+                    subject: "null",
+                    food: "null",
+                    movie: "null"
+                },
+                pesan: "null"
+            },
+            {
+            id: 25,
+                name: "King",
+                nickname: "sudorzk",
+                photo: "assets/img/myperson (2).jpg",
+                motto: "selamat,berjuang,sukses",
+                bio: "those who do not know pain will never understand to peace.",
+                citaCita: "your hero",
+                category: "Engineers",
+                hobi: ["Gaming", "Reading", "dreaming"],
+                prestasi: [
+                    "juara 3 mewarnai Tk besar",
+                    "membangun benteng keluarga",
+                    "10 jam aktifitas gadget perhari"
+                ],
+                funFacts: [
+                    "vibe coder",
+                    "Pss bukan pcc",
+                    "Dream: your hero"
+                ],
+                contact: {
+                    email: "m.raza.qakul@gmail.com",
+                    instagram: "@grayhatsonata",
+                    github: "github.com/sudo-rzk"
+                },
+                favorites: {
+                    subject: "MPK",
+                    food: "terang bulan",
+                    movie: "Transformers"
+                },
+                pesan: "bakso 1 sama es jeruk 1"
+            },
+            {
+            id: 26,
+                name: "Rendra Ksmw",
+                nickname: "rendraksm_",
+                photo: "assets/img/rendra diewe polisi.jpg",
+                motto: "unknown",
+                bio: "unknown",
+                citaCita: "unknown",
+                category: "artist",
+                hobi: ["unknown", "null", "null"],
+                prestasi: [
+                    "null",
+    
+                ],
+                funFacts: [
+                    "null",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@rendraksm_",
+                    
+                },
+                favorites: {
+                    subject: "null",
+                    food: "null",
+                    movie: "Tnull"
+                },
+                pesan: "null"
+            },
+            {
+            id: 27,
+                name: "Rizal Nasrikan",
+                nickname: "risalnasrikan",
+                photo: "assets/img/risal.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "Top global 2 Artist Karaoke",
+                category: "artist",
+                hobi: ["null",],
+                prestasi: [
+                    "Top global 2 Artist Karaoke kelas ",
+                    
+                ],
+                funFacts: [
+                    "tukang Lawak kelas",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@resallllllllllll",
+                
+                },
+                favorites: {
+                    subject: "null",
+                    food: "null",
+                    movie: "null"
+                },
+                pesan: "null"
+            },
+            {
+            id: 29,
+                name: "Nacha Kusuma",
+                nickname: "nacha",
+                photo: "assets/img/nacaaa.png",
+                motto: "null",
+                bio: "brokoli terapung",
+                citaCita: "Leader Oftesa",
+                category: "artist",
+                hobi: ["Designer Canva", "Cameramen", "Fashion Photography"],
+                prestasi: [
+                    "Leader Oftesa",
+                    "Ketua kelas 12 TKJ 1",
+                    
+                ],
+                funFacts: [
+                    "Bisa tidur 3 jam",
+                    "Punya 200+ design sketches",
+                    "punya aib satu kelas "
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@nchvz_1",
+                    
+                },
+                favorites: {
+                    subject: "bahasa indonesia",
+                    food: "Mie gacoan",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "null"
+            },
+            {
+            id: 30,
+                name: "Wisnu Ardiansyah",
+                nickname: "Wishnu",
+                photo: "assets/img/m wisnu.png",
+                motto: "minimal m-bangking tembus",
+                bio: "null",
+                citaCita: "Raja 1 Oprek HP",
+                category: "Engineers",
+                hobi: ["ganti-ganti rom", ],
+                prestasi: [
+                    "Ubl  hp dalam 1 menit",
+                    "oprek sambil tidur",
+                    
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "",
+                    instagram: "",
+                    
+                },
+                favorites: {
+                    
+                },
+                pesan: "Jasa Oprek HP murah dan terpercaya! Hubungi saya untuk layanan terbaik! 📱"
+            },
+            {
+            id: 31,
+                name: "Naila Citra",
+                nickname: "nncll",
+                photo: "assets/img/naila.JPG",
+                motto: "null",
+                bio: "null",
+                citaCita: "null",
+                category: "artist",
+                hobi: ["null", ],
+                prestasi: [
+                    "Top global 1 Tari P5 kelas ",
+                    
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "",
+                    instagram: "@nncccll",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "Stay stylish, stay confident! Love you fashionistas! 👗✨"
+            },
+            {
+            id: 32,
+                name: "Naning",
+                nickname: "KNaningS",
+                photo: "assets/img/naniks.JPG",
+                motto: "Fashion fades, style is eternal",
+                bio: "null",
+                citaCita: "null",
+                category: "Wes Rabi",
+                hobi: [],
+                prestasi: [
+                    
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@naningayuns",
+                   
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "Stay stylish, stay confident! Love you fashionistas! 👗✨"
+            },
+            {
+            id: 34,
+                name: "Naufal Aji Bimantara",
+                nickname: "sobiren",
+                photo: "assets/img/nopal1.png",
+                motto: "null",
+                bio: "",
+                citaCita: "",
+                category: "Wes Rabi",
+                hobi: [],
+                prestasi: [
+
+                    
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "",
+                    instagram: "@naufalajiba",
+                    
+                },
+                favorites: {
+                    subject: "",
+                    
+                    
+                },
+                pesan: ""
+            },
+            {
+            id: 35,
+                name: "Rangga Wahyu",
+                nickname: "rangga",
+                photo: "assets/img/ranggaW.JPG",
+                motto: "",
+                bio: "",
+                citaCita: "",
+                category: "CEO",
+                hobi: [],
+                prestasi: [
+                   
+                ],
+                funFacts: [
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@ikanmqbok",
+                    
+                },
+                favorites: {
+                    
+                },
+                
+            },
+            {
+            id: 36,
+                name: "Rehan harvey",
+                nickname: "harlott",
+                photo: "assets/img/lott.png",
+                motto: "nmax is life",
+                bio: "null",
+                citaCita: "Top global nmax rider",
+                category: "Wes Rabi",
+                hobi: ["makan bersama nmax", "tidur bersama nmax", "nmax racing"],
+                prestasi: [
+                    
+                ],
+                funFacts: [
+                    "tidur bersama nmax ",
+                    
+                ],
+                contact: {
+                    email: "",
+                    instagram: "@reihaaannnnn",
+                    
+                },
+                favorites: {
+                    
+                },
+                
+            },
+            {
+            id: 37,
+                name: "Tri Yoga",
+                nickname: "bagong",
+                photo: "assets/img/triii.png",
+                motto: "oli hardi asli bukan oli hardi palsu",
+                bio: "null",
+                citaCita: "null",
+                category: "CEO",
+                hobi: [],
+                prestasi: [
+                    "Top global 1 oli hardi ",
+                   
+                ],
+                funFacts: [
+                    "makan bersama oli hardi",
+                    "tidur sambil memeluk oli hardi",
+                    "Dream: jadi oli hardi"
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@yogaraaaaa",
+                    
+                },
+                favorites: {
+                    
+                },
+                pesan: "pesan sponsor: Oli Hardi, oli terbaik untuk performa maksimal! Hubungi kami untuk penawaran menarik! 🛢️"
+            },
+            {
+            id: 38,
+                name: "Vurnia Anisa",
+                nickname: "Cireng kematian",
+                photo: "assets/img/vurnia.JPG",
+                motto: "Cireng kematian, cireng paling enak di kelas",
+                bio: "null",
+                citaCita: "koki cireng kematian ",
+                category: "artist",
+                hobi: ["Fashion Design", "Sewing", "Fashion Photography"],
+                prestasi: [
+                    "Young Designer Award 2024",
+                    "Fashion Show Participant",
+                    "Sold 100+ Custom Designs"
+                ],
+                funFacts: [
+                    "membuat cireng kematian dalam 5 menit",
+                    "cireng terbuat dari bahan rahasia dan 20% kandungan uranium",
+                    "Dream: cireng kematian bisa jadi pengganti si@nid@ "
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@vurnyaassha__",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "pesan sponsor: Cireng Kematian, cireng paling enak di kelas! Hubungi kami untuk pesanan dan penawaran menarik! 🌟"
+            },
+            {
+            id: 39,
+                name: "Wendy Eka Prayoga",
+                nickname: "gatol",
+                photo: "assets/img/wendy.jpg",
+                motto: "no slow, no fast, just gatol. null",
+                bio: "no slow, no fast, just gatol. null",
+                citaCita: "",
+                category: "CEO",
+                hobi: ["gaming", "makan", "tidur"],
+                prestasi: [
+                    
+                ],
+                funFacts: [
+                    "main Free Fire sambil tidur",
+                    
+                ],
+                contact: {
+                    email: "",
+                    instagram: "@wendpryga_",
+                    
+                },
+                favorites: {
+                    
+                },
+               
+            },
+            {
+            id: 40,
+                name: "Wisnu Ardian",
+                nickname: "Atlet Futsal",
+                photo: "assets/img/wisnu ar.png",
+                motto: "Atlet futsal oftesa",
+                bio: "null",
+                citaCita: "Top global 1 atlet futsal kelas",
+                category: "artist",
+                hobi: ["Futsal", "Football", "Sports"],
+                prestasi: [
+                    
+                ],
+                funFacts: [
+                    "Bisa futsal sambil tidur",
+                    
+                ],
+                contact: {
+                    email: "",
+                    instagram: "@wisnuardian_",
+                    
+                },
+                
+                
+            },
+            {
+            id: 41,
+                name: "Yulianita",
+                nickname: "Nitaa",
+                photo: "assets/img/nita.JPG",
+                motto: "Fashion fades, style is eternal",
+                bio: "null",
+                citaCita: "",
+                category: "Wes Rabi",
+                hobi: ["Fashion Design", "Sewing", "Fashion Photography"],
+                prestasi: [
+                    "Dirjen Paduan Suara P5 kelas",
+                    
+                ],
+                funFacts: [
+                    "rumahnya dijadikan tempat Basecamp kelas",
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "@yulianitawdjy_",
+                    
+                },
+                favorites: {
+                    subject: "Seni Budaya",
+                    food: "Pasta",
+                    movie: "The Devil Wears Prada"
+                },
+                pesan: "Stay stylish, stay confident! Love you fashionistas! 👗✨"
+            },
+            {
+            id: 42,
+                name: "Zuwandika",
+                nickname: "zuwan",
+                photo: "assets/img/zuwan.JPG",
+                motto: "",
+                bio: "null",
+                citaCita: "",
+                category: "Wes Rabi",
+                hobi: [],
+                prestasi: [
+                    ,
+                    
+                ],
+                funFacts: [
+                   
+                    
+                ],
+                contact: {
+                    email: "null",
+                    instagram: "null",
+                    
+                },
+                
+            },
+            
+        
+        // Teachers
+            {
+            id: 43,    
+                name: "Yety Purvitasari",
+                photo: "assets/img/bu yety.png",
+                motto: "Wali Kelas 12 TKJ 1 yang selalu mendukung dan menginspirasi siswa untuk meraih cita-cita mereka",
+                bio: "",
+                citaCita: "Guru Bahasa Indonesia",
+                bio: "Guru Bahasa Indonesia yang penuh semangat dan kreatif. Selalu mendorong siswa untuk mengekspresikan diri melalui tulisan dan berbicara",
+                category: "teacher",
+                contact: {
+                    email: "null",
+                    instagram: "@yety_purvitasari",
+                    
+                },
+                funFacts: [
+                    "selalu ceria dan penuh semangat di kelas",
+                    "bisa membuat suasana kelas menjadi menyenangkan dengan humor dan cerita menarik",
+                    "berperan layaknya orang tua kedua bagi siswa, selalu siap mendengarkan dan memberikan nasihat bijak"
+                ]
+
+            },
+            {
+            id: 44,
+                name: "Rifqi Prasetyo",
+                photo: "assets/img/pk rifqi11.png",
+                motto: "Guru Mapel Kejuruan yang penuh semangat dan kreatif.",
+                bio: "Guru Mapel Kejuruan yang selalu mendorong siswa untuk mengembangkan keterampilan praktis dan siap menghadapi dunia kerja. Selalu memberikan dukungan dan bimbingan untuk membantu siswa meraih cita-cita mereka di bidang kejuruan.",
+                citaCita: "Guru Mapel Kejuruan",
+                category: "teacher",
+                contact: {
+                    email: "null",
+                    instagram: "@rifqiprasetyo_",
+                    
+                },
+                
+                
+            },
+            
+        ];
+
+        // ===== JANGAN EDIT DI BAWAH INI (KECUALI MAU CUSTOMIZE) =====
+
+        let currentFilter = 'all';
+        let searchQuery = '';
+
+        // Initialize
+        renderStudents();
+        updateStats();
+
+        // Render Students
+        function renderStudents() {
+            const grid = document.getElementById('studentsGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            let filtered = students;
+            
+            // Filter by category
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(s => s.category === currentFilter);
+            }
+            
+            // Filter by search
+            if (searchQuery) {
+                filtered = filtered.filter(s => 
+                    s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    s.nickname.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+        //    membuat card untuk student
+            grid.innerHTML = filtered.map(student => `
+                <div class="student-card" onclick="openModal(${student.id})">
+                    <div class="student-photo">
+                        <img src="${student.photo}" alt="${student.name}">
+                        <div class="photo-overlay">
+                            <div style="font-size: 12px; opacity: 0.9;">Click untuk detail</div>
+                        </div>
+                    </div>
+                    <div class="student-info">
+                        <div class="student-name">${student.name}</div>
+                        <div class="student-motto">"${student.motto}"</div>
+                        <span class="student-badge">${student.citaCita}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+        }
+
+        // Filter Students
+        function filterStudents(category) {
+            currentFilter = category;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderStudents();
+        }
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            renderStudents();
+        });
+
+        // Open Modal for Student Details
+        function openModal(studentId) {
+            const student = students.find(s => s.id === studentId);
+            if (!student) return;
+
+            const modal = document.getElementById('studentModal');
+            
+            // Header for student
+            document.getElementById('modalPhoto').innerHTML = `<img src="${student.photo}" alt="${student.name}">`;
+            document.getElementById('modalName').textContent = student.name;
+            document.getElementById('modalNickname').textContent = student.nickname ? `"${student.nickname}"` : '';
+            document.getElementById('modalQuote').textContent = `"${student.motto || 'Tidak ada motto'}"`;
+
+            // Body for student details
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div class="info-section">
+                    <h3>📖 Bio</h3>
+                    <p class="bio-text">${student.bio}</p>
+                </div>
+
+                <div class="info-section">
+                    <h3>🎯 Info</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <div class="info-label">${student.category === 'teacher' ? 'Profesi' : 'Cita-cita'}</div>
+                            <div class="info-value">${student.citaCita || null}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Mata Pelajaran Favorit</div>
+                            <div class="info-value">${student.favorites?.subject || 'Tidak ada'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Makanan Favorit</div>
+                            <div class="info-value">${student.favorites?.food || 'Tidak ada'}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Film Favorit</div>
+                            <div class="info-value">${student.favorites?.movie || 'Tidak ada'}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>🎨 Hobi</h3>
+                    <div class="tags-list">
+                        ${student.hobi ? student.hobi.map(h => `<span class="tag">${h}</span>`).join('') : ''}
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>🏆 Prestasi</h3>
+                    <ul class="achievement-list">
+                        ${student.prestasi ? student.prestasi.map(p => `<li>${p}</li>`).join('') : ''}
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>✨ Fun Facts</h3>
+                    <ul class="funfact-list">
+                        ${student.funFacts ? student.funFacts.map(f => `<li>${f}</li>`).join('') : ''}
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>📱 Contact</h3>
+                    <div class="contact-links">
+                        ${student.contact.email ? `<a href="mailto:${student.contact.email}" class="contact-link">📧 Email</a>` : ''}
+                        ${student.contact.instagram ? `<a href="https://instagram.com/${student.contact.instagram.replace('@', '')}" target="_blank" class="contact-link">📸 Instagram</a>` : ''}
+                        ${student.contact.linkedin ? `<a href="https://${student.contact.linkedin}" target="_blank" class="contact-link">💼 LinkedIn</a>` : ''}
+                        ${student.contact.github ? `<a href="https://${student.contact.github}" target="_blank" class="contact-link">💻 GitHub</a>` : ''}
+                        ${student.contact.behance ? `<a href="https://${student.contact.behance}" target="_blank" class="contact-link">🎨 Behance</a>` : ''}
+                        ${student.contact.dribbble ? `<a href="https://${student.contact.dribbble}" target="_blank" class="contact-link">🏀 Dribbble</a>` : ''}
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>💌 Pesan</h3>
+                    <p class="bio-text">${student.pesan || 'Tidak ada pesan'}</p>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('studentModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Update Stats
+        function updateStats() {
+            document.getElementById('totalStudents').textContent = students.length;
+            // document.getElementById('totalTeachers').textContent = teachers.length;
+        }
+
+        // Close with ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Close when click outside
+        document.getElementById('studentModal').addEventListener('click', (e) => {
+            if (e.target.id === 'studentModal') closeModal();
+        });
+        
+
+        
+        // Open Modal for teacher Details
+        // function openModal(teacherId) {
+        //     const teacher = teachers.find(t => t.id === teacherId);
+        //     if (!teacher) return;
+
+        //     const modal = document.getElementById('teacherModal');
+            
+        //     // Header for teacher
+        //     document.getElementById('modalPhoto').innerHTML = `<img src="${teacher.photo}" alt="${teacher.name}">`;
+        //     document.getElementById('modalName').textContent = teacher.name;
+        //     document.getElementById('modalNickname').textContent = `"${teacher.nickname}"`;
+        //     document.getElementById('modalQuote').textContent = `"${teacher.motto}"`;
+
+        //     // Body for teacher details
+        //     const modalBody = document.getElementById('modalBody');
+        //     modalBody.innerHTML = `
+        //         <div class="info-section">
+        //             <h3>📖 Bio</h3>
+        //             <p class="bio-text">${teacher.bio}</p>
+        //         </div>
+
+        //         <div class="info-section">
+        //             <h3>🎯 Info</h3>
+        //             <div class="info-grid">
+        //                 <div class="info-item">
+        //                     <div class="info-label">Cita-cita</div>
+        //                     <div class="info-value">${teacher.Profesi}</div>
+        //                 </div>
+        //                 <div class="info-item">
+        //                     <div class="info-label">Mata Pelajaran </div>
+        //                     <div class="info-value">${teacher.favorites.subject}</div>
+        //                 </div>
+        //                 <div class="info-item">
+        //                     <div class="info-label">Makanan Favorit</div>
+        //                     <div class="info-value">${teacher.favorites.food}</div>
+        //                 </div>
+                        
+        //             </div>
+        //         </div>
+
+        //         <div class="info-section">
+        //             <h3>🎨 Hobi</h3>
+        //             <div class="tags-list">
+        //                 ${teacher.hobi.map(h => `<span class="tag">${h}</span>`).join('')}
+        //             </div>
+        //         </div>
+
+            
+
+        //         <div class="info-section">
+        //             <h3>✨ Fun Facts</h3>
+        //             <ul class="funfact-list">
+        //                 ${teacher.funFacts.map(f => `<li>${f}</li>`).join('')}
+        //             </ul>
+        //         </div>
+
+        //         <div class="info-section">
+        //             <h3>📱 Contact</h3>
+        //             <div class="contact-links">
+        //                 ${teacher.contact.email ? `<a href="mailto:${teacher.contact.email}" class="contact-link">📧 Email</a>` : ''}
+        //                 ${teacher.contact.instagram ? `<a href="https://instagram.com/${teacher.contact.instagram.replace('@', '')}" target="_blank" class="contact-link">📸 Instagram</a>` : ''}
+                        
+        //             </div>
+        //         </div>
+
+        //         <div class="info-section">
+        //             <h3>💌 Pesan</h3>
+        //             <p class="bio-text">${teacher.pesan}</p>
+        //         </div>
+        //     `;
+
+        //     modal.classList.add('active');
+        //     document.body.style.overflow = 'hidden';
+        // }
+
+        // Close Modal
+        // function closeModal() {
+        //     document.getElementById('teacherModal').classList.remove('active');
+        //     document.body.style.overflow = 'auto';
+        // }
+
+        // Update Stats
+        // function updateStats() {
+        //     document.getElementById('totalTeachers').textContent = teachers.length;
+        // }
+
+        // Close with ESC
+        // document.addEventListener('keydown', (e) => {
+        //     if (e.key === 'Escape') closeModal();
+        // });
+
+        // Close when click outside
+        // document.getElementById('teacherModal').addEventListener('click', (e) => {
+        //     if (e.target.id === 'teacherModal') closeModal();
+        // });
+
+
+    </script>
+</body>
+</html>
