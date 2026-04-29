@@ -283,7 +283,7 @@
     <nav class="navbar">
         <div class="logo">🎬 Video Gallery</div>
         <ul class="nav-links">
-            <li><a href="portfolio-landing.html">Beranda</a></li>
+            <li><a href="index.html">Beranda</a></li>
             <li><a href="gallery-3d-carousel.html">Galeri</a></li>
             <li><a href="video-gallery-page.html">Video</a></li>
             <li><a onclick="window.open('retro-music-player.html', 'musicPlayer')">Musik</a></li>
@@ -339,7 +339,7 @@
                 description: "Video thr dibawah umr",
                 type: "local",  // JANGAN DIUBAH!
                 video: "assets/oft_bapakkunu.mp4",  // ← Path file video lokal
-                thumbnail: "assets/oft_bapakkunu.mp4" // Bisa pakai video yang sama (auto thumbnail)
+                thumbnail:"assets/oft_bapakkunu.mp4" // Bisa pakai video yang sama (auto thumbnail)
             },
 
             // ===== CONTOH 3: VIDEO LOKAL LAINNYA =====
@@ -388,8 +388,8 @@
                 title: "Villian timun mas VS ASembly",
                 description: "malas makan mbg, akibatnya jadi kayak gini, untungnya kameramen masih bisa diselamatkan",
                 type: "local",  // JANGAN DIUBAH!
-                video: "assets/UFC.mp4",  // ← Path file video lokal
-                thumbnail: "assets/UFC.mp4" // Bisa pakai video yang sama (auto thumbnail)
+                video: "assets/UFC(1).mp4",  // ← Path file video lokal
+                thumbnail: "assets/UFC(1).mp4" // Bisa pakai video yang sama (auto thumbnail)
             },
 
         ];
@@ -446,6 +446,16 @@
                         src="https://www.youtube.com/embed/${video.video}?autoplay=1" 
                         frameborder="0" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                `;
+            } else if (video.type === 'gdrive') {
+                // Google Drive iframe
+                videoHTML = `
+                    <iframe 
+                        src="https://drive.google.com/file/d/${video.video}/preview"
+                        frameborder="0" 
+                        allow="autoplay; encrypted-media" 
                         allowfullscreen>
                     </iframe>
                 `;
